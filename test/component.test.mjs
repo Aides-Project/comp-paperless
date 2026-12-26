@@ -82,3 +82,27 @@ test('Both languages cover all user-visible controls and unverified invoice hand
   const skill = readFileSync(new URL('../component/skills/find/SKILL.md',import.meta.url),'utf8')
   for (const phrase of ['local model','unverified','待核实','never resend automatically']) assert.ok(skill.includes(phrase))
 })
+
+test('A rendered row can supply every argument from its reviewed action chain', () => {
+  for (const page of [archive, filing]) {
+    for (const a of page.actions) {
+      const prev = {upload:'read', task:'upload', update:'compare'}[a.id]
+      const state = {...page.state, reference:accepted('upload').reference, newTags:'9,77',newTitle:'Computer receipt'}
+      const context = {$state:state, $data:fixture, $result:prev && accepted(prev),
+        $row:page === archive ? fixture.search.items[0] : fixture.list.items[0]}
+      const input = Object.fromEntries(Object.entries(a.input).map(([k,v]) => {
+        const resolved = v.split('.').reduce((data,field) => data?.[field],context)
+        assert.notEqual(resolved,undefined,k)
+        return [k,resolved]
+      }))
+      const schema = op(a.operation).input
+      assert.deepEqual(Object.keys(input).sort(),schema.required.toSorted())
+      for (const [key,value] of Object.entries(input)) {
+        const expected = schema.properties[key].type
+        assert.equal(Number.isInteger(value) ? 'integer' : typeof value, expected)
+      }
+      if(a.id === 'update') assert.equal(input.review, accepted('compare').review)
+      if(a.id === 'upload') assert.equal(input.digest, accepted('read').digest)
+    }
+  }
+})
