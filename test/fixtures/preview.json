@@ -1,0 +1,54 @@
+{
+  "search": {
+    "resource": "9",
+    "asOf": "2026-12-26T06:00:00Z",
+    "items": [
+      {
+        "id": 14,
+        "title": "Laptop invoice",
+        "created": "2024-02-29",
+        "modified": "2024-03-01T12:00:00Z",
+        "original": "https://papers.example.test/tenant/documents/14/details",
+        "editable": true,
+        "tags": "9,44",
+        "version": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+        "correspondent": 7
+      },
+      {
+        "id": 15,
+        "title": "Laptop invoice",
+        "created": "2025-02-28",
+        "modified": "2024-03-01T12:00:00Z",
+        "original": "https://papers.example.test/tenant/documents/15/details",
+        "editable": true,
+        "tags": "9,44",
+        "version": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+        "correspondent": 7
+      }
+    ],
+    "count": 2
+  },
+  "count": {
+    "resource": "9",
+    "asOf": "2026-12-26T06:00:00Z",
+    "items": [
+      {
+        "tag": 9,
+        "count": 2
+      }
+    ]
+  },
+  "list": {
+    "items": [
+      {
+        "name": "invoice.pdf",
+        "kind": "external",
+        "size": 900,
+        "handle": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "mediaType": "application/pdf"
+      }
+    ],
+    "offset": 0,
+    "more": false
+  }
+}

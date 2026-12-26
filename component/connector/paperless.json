@@ -1,0 +1,1107 @@
+{
+  "connections": [
+    {
+      "id": "paperless",
+      "origin": "https://paperless.invalid"
+    }
+  ],
+  "resources": [
+    {
+      "id": "tag",
+      "type": "directory"
+    }
+  ],
+  "operations": [
+    {
+      "id": "search",
+      "name": "Find documents",
+      "aliases": [
+        "查找档案"
+      ],
+      "description": "Search one approved tag by full text, title, inclusive dates, correspondent name and an optional second tag ID. Continue with the same filters and next page.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10,
+            "format": "resource"
+          },
+          "search": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 200
+          },
+          "title": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 200
+          },
+          "from": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 10
+          },
+          "to": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 10
+          },
+          "correspondent": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 200
+          },
+          "tag": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 10
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10000
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10,
+            "format": "resource"
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 2147483647
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 1024
+                },
+                "created": {
+                  "type": "string",
+                  "minLength": 10,
+                  "maxLength": 10
+                },
+                "modified": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                },
+                "original": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 2048
+                },
+                "editable": {
+                  "type": "boolean"
+                },
+                "version": {
+                  "type": "string",
+                  "minLength": 44,
+                  "maxLength": 44
+                },
+                "tags": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 1536
+                },
+                "correspondent": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 2147483647
+                }
+              },
+              "required": [
+                "id",
+                "title",
+                "created",
+                "original"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 6
+          },
+          "count": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 2147483647
+          },
+          "next": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 10001
+          }
+        },
+        "required": [
+          "resource",
+          "asOf",
+          "items",
+          "count"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "tag"
+      ],
+      "connection": "paperless",
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view",
+        "agent"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "paperless"
+        }
+      }
+    },
+    {
+      "id": "count",
+      "name": "Documents in this category",
+      "aliases": [
+        "本分类档案数量"
+      ],
+      "description": "Count visible records in one approved category without listing documents.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10,
+            "format": "resource"
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10,
+            "format": "resource"
+          },
+          "asOf": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "tag": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 2147483647
+                },
+                "count": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 2147483647
+                }
+              },
+              "required": [
+                "tag",
+                "count"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "resource",
+          "asOf",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "tag"
+      ],
+      "connection": "paperless",
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view",
+        "widget"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "paperless"
+        }
+      }
+    },
+    {
+      "id": "versions",
+      "name": "File versions",
+      "aliases": [
+        "文件版本"
+      ],
+      "description": "Review file version IDs, labels and dates for this record.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10,
+            "format": "resource"
+          },
+          "id": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "version": {
+            "type": "string",
+            "minLength": 44,
+            "maxLength": 44
+          }
+        },
+        "required": [
+          "resource",
+          "id",
+          "version"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "revision": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 2147483647
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 256
+                },
+                "added": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 64
+                }
+              },
+              "required": [
+                "revision",
+                "label",
+                "added"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 128
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "tag"
+      ],
+      "connection": "paperless",
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "paperless"
+        }
+      }
+    },
+    {
+      "id": "preview",
+      "name": "Preview",
+      "aliases": [
+        "预览"
+      ],
+      "description": "Render one original or archived page in the host preview.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10,
+            "format": "resource"
+          },
+          "id": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "version": {
+            "type": "string",
+            "minLength": 44,
+            "maxLength": 44
+          },
+          "revision": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 10
+          },
+          "original": {
+            "type": "boolean"
+          },
+          "page": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 500
+          }
+        },
+        "required": [
+          "resource",
+          "id",
+          "version",
+          "revision",
+          "original",
+          "page"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "staged"
+            ]
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "mediaType": {
+            "type": "string"
+          },
+          "preview": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        },
+        "required": [
+          "name",
+          "kind",
+          "size",
+          "mediaType",
+          "preview"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "tag"
+      ],
+      "connection": "paperless",
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "paperless"
+        }
+      }
+    },
+    {
+      "id": "compare",
+      "name": "Review differences",
+      "aliases": [
+        "对比改动"
+      ],
+      "description": "Compare your draft with current shared metadata.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10,
+            "format": "resource"
+          },
+          "id": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "version": {
+            "type": "string",
+            "minLength": 44,
+            "maxLength": 44
+          },
+          "newTitle": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 128
+          },
+          "newTags": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          }
+        },
+        "required": [
+          "resource",
+          "id",
+          "version",
+          "newTitle",
+          "newTags"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "review": {
+            "type": "string",
+            "minLength": 44,
+            "maxLength": 44
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 2147483647
+                },
+                "oldTitle": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 1024
+                },
+                "newTitle": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 1024
+                },
+                "oldTags": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 1536
+                },
+                "newTags": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 1536
+                }
+              },
+              "required": [
+                "id",
+                "oldTitle",
+                "newTitle",
+                "oldTags",
+                "newTags"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "review",
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "tag"
+      ],
+      "connection": "paperless",
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "paperless"
+        }
+      }
+    },
+    {
+      "id": "update",
+      "name": "Save for all versions",
+      "aliases": [
+        "保存到所有版本"
+      ],
+      "description": "Change the reviewed title or tags, retain the category and read back the document.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10,
+            "format": "resource"
+          },
+          "id": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "version": {
+            "type": "string",
+            "minLength": 44,
+            "maxLength": 44
+          },
+          "newTitle": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 128
+          },
+          "newTags": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 512
+          },
+          "review": {
+            "type": "string",
+            "minLength": 44,
+            "maxLength": 44
+          }
+        },
+        "required": [
+          "resource",
+          "id",
+          "version",
+          "newTitle",
+          "newTags",
+          "review"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 2147483647
+                },
+                "oldTitle": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 1024
+                },
+                "newTitle": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 1024
+                },
+                "oldTags": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 1536
+                },
+                "newTags": {
+                  "type": "string",
+                  "minLength": 0,
+                  "maxLength": 1536
+                }
+              },
+              "required": [
+                "id",
+                "oldTitle",
+                "newTitle",
+                "oldTags",
+                "newTags"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 1
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "tag"
+      ],
+      "connection": "paperless",
+      "effects": [
+        "update",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "update",
+        "profile": {
+          "id": "paperless"
+        }
+      }
+    },
+    {
+      "id": "list",
+      "name": "Selected host files",
+      "aliases": [
+        "已授权的主机文件"
+      ],
+      "description": "List only the selected host file source.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10,
+            "format": "resource"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 200
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 10000
+          }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "handle": {
+                  "type": "string",
+                  "minLength": 64,
+                  "maxLength": 64
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 255
+                },
+                "size": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "mediaType": {
+                  "type": "string"
+                },
+                "kind": {
+                  "type": "string",
+                  "enum": [
+                    "external",
+                    "managed",
+                    "staged",
+                    "directory"
+                  ]
+                },
+                "more": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "handle",
+                "name",
+                "size",
+                "mediaType",
+                "kind"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 200
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "more": {
+            "type": "boolean"
+          },
+          "directory": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "items",
+          "offset",
+          "more"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "tag"
+      ],
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "file",
+        "action": "list"
+      }
+    },
+    {
+      "id": "read",
+      "name": "Check file and SHA-256",
+      "aliases": [
+        "核对文件及 SHA-256"
+      ],
+      "description": "Check the selected host file before import.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10,
+            "format": "resource"
+          },
+          "handle": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "handle"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "handle": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "mediaType": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "external",
+              "managed",
+              "staged",
+              "directory"
+            ]
+          },
+          "digest": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "handle",
+          "name",
+          "size",
+          "mediaType",
+          "kind",
+          "digest"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "tag"
+      ],
+      "effects": [
+        "read"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "file",
+        "action": "read"
+      }
+    },
+    {
+      "id": "upload",
+      "name": "Submit for filing",
+      "aliases": [
+        "提交归档"
+      ],
+      "description": "Upload one verified host file under this tag. Processing is not completion.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10,
+            "format": "resource"
+          },
+          "handle": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 255
+          },
+          "digest": {
+            "type": "string",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "resource",
+          "handle",
+          "name",
+          "digest"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "taskID": {
+            "type": "string",
+            "minLength": 36,
+            "maxLength": 36
+          },
+          "reference": {
+            "type": "string",
+            "minLength": 81,
+            "maxLength": 81
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "processing"
+            ]
+          }
+        },
+        "required": [
+          "taskID",
+          "reference",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "tag"
+      ],
+      "connection": "paperless",
+      "effects": [
+        "create",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "create",
+        "profile": {
+          "id": "paperless"
+        }
+      }
+    },
+    {
+      "id": "task",
+      "name": "Check filing status",
+      "aliases": [
+        "查询归档进度"
+      ],
+      "description": "Look up this upload task and verify its document in the same category.",
+      "input": {
+        "type": "object",
+        "properties": {
+          "resource": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 10,
+            "format": "resource"
+          },
+          "reference": {
+            "type": "string",
+            "minLength": 81,
+            "maxLength": 81
+          }
+        },
+        "required": [
+          "resource",
+          "reference"
+        ],
+        "additionalProperties": false
+      },
+      "output": {
+        "type": "object",
+        "properties": {
+          "taskID": {
+            "type": "string",
+            "minLength": 36,
+            "maxLength": 36
+          },
+          "reference": {
+            "type": "string",
+            "minLength": 81,
+            "maxLength": 81
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "processing",
+              "duplicate",
+              "failed",
+              "unconfirmed",
+              "verified"
+            ]
+          },
+          "id": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2147483647
+          },
+          "title": {
+            "type": "string",
+            "minLength": 0,
+            "maxLength": 1024
+          },
+          "original": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2048
+          }
+        },
+        "required": [
+          "taskID",
+          "reference",
+          "status"
+        ],
+        "additionalProperties": false
+      },
+      "resources": [
+        "tag"
+      ],
+      "connection": "paperless",
+      "effects": [
+        "read",
+        "outbound"
+      ],
+      "availability": [
+        "view"
+      ],
+      "execution": {
+        "adapter": "host",
+        "version": 1,
+        "capability": "service",
+        "action": "read",
+        "profile": {
+          "id": "paperless"
+        }
+      }
+    }
+  ]
+}
