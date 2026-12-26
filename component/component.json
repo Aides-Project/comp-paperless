@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "id": "paperless",
+  "name": "Paperless",
+  "version": "1.0.0",
+  "minAidesVersion": "0.8.3",
+  "description": "Find a Paperless-ngx record, check a file version and file an approved document.",
+  "license": "MIT",
+  "keywords": [
+    "Paperless-ngx",
+    "invoice",
+    "warranty",
+    "receipts",
+    "archive",
+    "发票",
+    "档案",
+    "保修",
+    "票据"
+  ],
+  "connectors": [
+    {
+      "id": "paperless",
+      "name": "Paperless-ngx",
+      "entry": "connector/paperless.json"
+    }
+  ],
+  "skills": [
+    {
+      "id": "find",
+      "name": "Find an invoice",
+      "entry": "skills/find/SKILL.md",
+      "requires": [
+        "connector:paperless"
+      ],
+      "aliases": [
+        "Find the computer invoice",
+        "买电脑的发票在哪",
+        "查找发票"
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "archive",
+      "name": "Archive",
+      "entry": "views/archive.json",
+      "requires": [
+        "connector:paperless"
+      ]
+    },
+    {
+      "id": "import",
+      "name": "File a document",
+      "entry": "views/import.json",
+      "requires": [
+        "connector:paperless"
+      ]
+    }
+  ],
+  "widgets": [
+    {
+      "id": "counts",
+      "name": "Category count",
+      "entry": "widgets/counts.json",
+      "requires": [
+        "connector:paperless"
+      ]
+    }
+  ]
+}

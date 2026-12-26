@@ -1,0 +1,1619 @@
+[
+  {
+    "connector": "paperless",
+    "operation": "search",
+    "caller": "view",
+    "input": {},
+    "expect": "accept",
+    "output": {
+      "resource": "9",
+      "asOf": "2026-12-26T06:00:00Z",
+      "items": [
+        {
+          "id": 14,
+          "title": "Laptop invoice",
+          "created": "2024-02-29",
+          "modified": "2024-03-01T12:00:00Z",
+          "original": "https://papers.example.test/tenant/documents/14/details",
+          "editable": true,
+          "tags": "9,44",
+          "version": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+          "correspondent": 7
+        },
+        {
+          "id": 15,
+          "title": "Laptop invoice",
+          "created": "2025-02-28",
+          "modified": "2024-03-01T12:00:00Z",
+          "original": "https://papers.example.test/tenant/documents/15/details",
+          "editable": true,
+          "tags": "9,44",
+          "version": "nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn",
+          "correspondent": 7
+        }
+      ],
+      "count": 2
+    }
+  },
+  {
+    "connector": "paperless",
+    "operation": "search",
+    "caller": "agent",
+    "input": {
+      "search": "notebook",
+      "title": "invoice",
+      "page": 1,
+      "tag": "44",
+      "correspondent": "Shop",
+      "from": "2024-01-01",
+      "to": "2025-12-31"
+    },
+    "expect": "accept",
+    "output": {
+      "resource": "9",
+      "asOf": "2026-12-26T06:00:00Z",
+      "count": 1,
+      "items": [
+        {
+          "id": 14,
+          "title": "Laptop invoice",
+          "created": "2024-02-29",
+          "original": "/documents/14/details"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "paperless",
+    "operation": "count",
+    "caller": "widget",
+    "input": {},
+    "expect": "accept",
+    "output": {
+      "resource": "9",
+      "asOf": "2026-12-26T06:00:00Z",
+      "items": [
+        {
+          "tag": 9,
+          "count": 2
+        }
+      ]
+    }
+  },
+  {
+    "connector": "paperless",
+    "operation": "count",
+    "caller": "view",
+    "input": {},
+    "expect": "accept",
+    "output": {
+      "resource": "9",
+      "asOf": "2026-12-26T06:00:00Z",
+      "items": [
+        {
+          "tag": 9,
+          "count": 2
+        }
+      ]
+    }
+  },
+  {
+    "connector": "paperless",
+    "operation": "list",
+    "caller": "view",
+    "input": {
+      "limit": 50,
+      "offset": 0
+    },
+    "expect": "accept",
+    "output": {
+      "items": [
+        {
+          "name": "invoice.pdf",
+          "kind": "external",
+          "size": 900,
+          "handle": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "mediaType": "application/pdf"
+        }
+      ],
+      "offset": 0,
+      "more": false
+    }
+  },
+  {
+    "connector": "paperless",
+    "operation": "read",
+    "caller": "view",
+    "input": {
+      "handle": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    "expect": "accept",
+    "output": {
+      "name": "invoice.pdf",
+      "kind": "external",
+      "size": 900,
+      "handle": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "mediaType": "application/pdf",
+      "digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    }
+  },
+  {
+    "connector": "paperless",
+    "operation": "versions",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "id": 14,
+      "version": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv"
+    },
+    "expect": "accept",
+    "output": {
+      "items": [
+        {
+          "revision": 14,
+          "added": "2026-12-26T06:00:00Z",
+          "label": "Initial"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "paperless",
+    "operation": "preview",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "id": 14,
+      "version": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+      "revision": "14",
+      "original": true,
+      "page": 1
+    },
+    "expect": "accept",
+    "output": {
+      "name": "invoice.pdf",
+      "kind": "staged",
+      "size": 900,
+      "mediaType": "application/pdf",
+      "preview": {
+        "type": "bitmap",
+        "width": 1,
+        "height": 1,
+        "rgbx": "/////w==",
+        "page": 1,
+        "pages": 1
+      }
+    }
+  },
+  {
+    "connector": "paperless",
+    "operation": "compare",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "id": 14,
+      "version": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+      "newTitle": "Computer receipt",
+      "newTags": "9,77"
+    },
+    "expect": "accept",
+    "output": {
+      "items": [
+        {
+          "id": 14,
+          "oldTitle": "Laptop invoice",
+          "oldTags": "9,44",
+          "newTitle": "Computer receipt",
+          "newTags": "9,77"
+        }
+      ],
+      "review": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+    }
+  },
+  {
+    "connector": "paperless",
+    "operation": "update",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "id": 14,
+      "version": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+      "newTitle": "Computer receipt",
+      "newTags": "9,77",
+      "review": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+    },
+    "expect": "accept",
+    "output": {
+      "items": [
+        {
+          "id": 14,
+          "oldTitle": "Laptop invoice",
+          "oldTags": "9,44",
+          "newTitle": "Computer receipt",
+          "newTags": "9,77"
+        }
+      ]
+    }
+  },
+  {
+    "connector": "paperless",
+    "operation": "upload",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "name": "invoice.pdf",
+      "handle": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    },
+    "expect": "accept",
+    "output": {
+      "taskID": "117aad7e-6356-441f-b3c3-89f921fd182b",
+      "status": "processing",
+      "reference": "117aad7e-6356-441f-b3c3-89f921fd182b.SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"
+    }
+  },
+  {
+    "connector": "paperless",
+    "operation": "task",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "reference": "117aad7e-6356-441f-b3c3-89f921fd182b.SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"
+    },
+    "expect": "accept",
+    "output": {
+      "taskID": "117aad7e-6356-441f-b3c3-89f921fd182b",
+      "status": "processing",
+      "reference": "117aad7e-6356-441f-b3c3-89f921fd182b.SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"
+    }
+  },
+  {
+    "connector": "paperless",
+    "operation": "task",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "reference": "117aad7e-6356-441f-b3c3-89f921fd182b.SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"
+    },
+    "expect": "accept",
+    "output": {
+      "taskID": "117aad7e-6356-441f-b3c3-89f921fd182b",
+      "status": "duplicate",
+      "reference": "117aad7e-6356-441f-b3c3-89f921fd182b.SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"
+    }
+  },
+  {
+    "connector": "paperless",
+    "operation": "task",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "reference": "117aad7e-6356-441f-b3c3-89f921fd182b.SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"
+    },
+    "expect": "accept",
+    "output": {
+      "taskID": "117aad7e-6356-441f-b3c3-89f921fd182b",
+      "status": "failed",
+      "reference": "117aad7e-6356-441f-b3c3-89f921fd182b.SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"
+    }
+  },
+  {
+    "connector": "paperless",
+    "operation": "task",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "reference": "117aad7e-6356-441f-b3c3-89f921fd182b.SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"
+    },
+    "expect": "accept",
+    "output": {
+      "taskID": "117aad7e-6356-441f-b3c3-89f921fd182b",
+      "status": "unconfirmed",
+      "reference": "117aad7e-6356-441f-b3c3-89f921fd182b.SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"
+    }
+  },
+  {
+    "connector": "paperless",
+    "operation": "task",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "reference": "117aad7e-6356-441f-b3c3-89f921fd182b.SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"
+    },
+    "expect": "accept",
+    "output": {
+      "taskID": "117aad7e-6356-441f-b3c3-89f921fd182b",
+      "status": "verified",
+      "reference": "117aad7e-6356-441f-b3c3-89f921fd182b.SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "title": "Laptop invoice",
+      "id": 14,
+      "original": "https://papers.example.test/tenant/documents/14/details"
+    }
+  },
+  {
+    "connector": "paperless",
+    "operation": "search",
+    "caller": "widget",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "search",
+    "caller": "automation",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "search",
+    "caller": "view",
+    "input": {
+      "endpoint": "injected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "search",
+    "caller": "view",
+    "input": {
+      "authorization": "injected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "search",
+    "caller": "view",
+    "input": {
+      "fileBytes": "injected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "search",
+    "caller": "view",
+    "input": {
+      "owner": "injected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "search",
+    "caller": "view",
+    "input": {
+      "set_permissions": "injected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "count",
+    "caller": "agent",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "count",
+    "caller": "automation",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "count",
+    "caller": "view",
+    "input": {
+      "endpoint": "injected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "count",
+    "caller": "view",
+    "input": {
+      "authorization": "injected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "count",
+    "caller": "view",
+    "input": {
+      "fileBytes": "injected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "count",
+    "caller": "view",
+    "input": {
+      "owner": "injected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "count",
+    "caller": "view",
+    "input": {
+      "set_permissions": "injected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "versions",
+    "caller": "agent",
+    "input": {
+      "resource": "9",
+      "id": 14,
+      "version": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "versions",
+    "caller": "widget",
+    "input": {
+      "resource": "9",
+      "id": 14,
+      "version": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "versions",
+    "caller": "automation",
+    "input": {
+      "resource": "9",
+      "id": 14,
+      "version": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "versions",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "id": 14,
+      "version": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+      "endpoint": "injected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "versions",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "id": 14,
+      "version": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+      "authorization": "injected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "versions",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "id": 14,
+      "version": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+      "fileBytes": "injected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "versions",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "id": 14,
+      "version": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+      "owner": "injected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "versions",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "id": 14,
+      "version": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+      "set_permissions": "injected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "versions",
+    "caller": "view",
+    "input": {
+      "id": 14,
+      "version": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "versions",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "version": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "versions",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "id": 14
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "preview",
+    "caller": "agent",
+    "input": {
+      "resource": "9",
+      "id": 14,
+      "version": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+      "revision": "14",
+      "original": true,
+      "page": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "preview",
+    "caller": "widget",
+    "input": {
+      "resource": "9",
+      "id": 14,
+      "version": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+      "revision": "14",
+      "original": true,
+      "page": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "preview",
+    "caller": "automation",
+    "input": {
+      "resource": "9",
+      "id": 14,
+      "version": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+      "revision": "14",
+      "original": true,
+      "page": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "preview",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "id": 14,
+      "version": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+      "revision": "14",
+      "original": true,
+      "page": 1,
+      "endpoint": "injected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "preview",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "id": 14,
+      "version": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+      "revision": "14",
+      "original": true,
+      "page": 1,
+      "authorization": "injected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "preview",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "id": 14,
+      "version": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+      "revision": "14",
+      "original": true,
+      "page": 1,
+      "fileBytes": "injected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "preview",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "id": 14,
+      "version": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+      "revision": "14",
+      "original": true,
+      "page": 1,
+      "owner": "injected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "preview",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "id": 14,
+      "version": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+      "revision": "14",
+      "original": true,
+      "page": 1,
+      "set_permissions": "injected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "preview",
+    "caller": "view",
+    "input": {
+      "id": 14,
+      "version": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+      "revision": "14",
+      "original": true,
+      "page": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "preview",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "version": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+      "revision": "14",
+      "original": true,
+      "page": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "preview",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "id": 14,
+      "revision": "14",
+      "original": true,
+      "page": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "preview",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "id": 14,
+      "version": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+      "original": true,
+      "page": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "preview",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "id": 14,
+      "version": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+      "revision": "14",
+      "page": 1
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "preview",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "id": 14,
+      "version": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+      "revision": "14",
+      "original": true
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "compare",
+    "caller": "agent",
+    "input": {
+      "resource": "9",
+      "id": 14,
+      "version": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+      "newTitle": "Computer receipt",
+      "newTags": "9,77"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "compare",
+    "caller": "widget",
+    "input": {
+      "resource": "9",
+      "id": 14,
+      "version": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+      "newTitle": "Computer receipt",
+      "newTags": "9,77"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "compare",
+    "caller": "automation",
+    "input": {
+      "resource": "9",
+      "id": 14,
+      "version": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+      "newTitle": "Computer receipt",
+      "newTags": "9,77"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "compare",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "id": 14,
+      "version": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+      "newTitle": "Computer receipt",
+      "newTags": "9,77",
+      "endpoint": "injected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "compare",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "id": 14,
+      "version": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+      "newTitle": "Computer receipt",
+      "newTags": "9,77",
+      "authorization": "injected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "compare",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "id": 14,
+      "version": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+      "newTitle": "Computer receipt",
+      "newTags": "9,77",
+      "fileBytes": "injected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "compare",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "id": 14,
+      "version": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+      "newTitle": "Computer receipt",
+      "newTags": "9,77",
+      "owner": "injected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "compare",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "id": 14,
+      "version": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+      "newTitle": "Computer receipt",
+      "newTags": "9,77",
+      "set_permissions": "injected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "compare",
+    "caller": "view",
+    "input": {
+      "id": 14,
+      "version": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+      "newTitle": "Computer receipt",
+      "newTags": "9,77"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "compare",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "version": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+      "newTitle": "Computer receipt",
+      "newTags": "9,77"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "compare",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "id": 14,
+      "newTitle": "Computer receipt",
+      "newTags": "9,77"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "compare",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "id": 14,
+      "version": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+      "newTags": "9,77"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "compare",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "id": 14,
+      "version": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+      "newTitle": "Computer receipt"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "update",
+    "caller": "agent",
+    "input": {
+      "resource": "9",
+      "id": 14,
+      "version": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+      "newTitle": "Computer receipt",
+      "newTags": "9,77",
+      "review": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "update",
+    "caller": "widget",
+    "input": {
+      "resource": "9",
+      "id": 14,
+      "version": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+      "newTitle": "Computer receipt",
+      "newTags": "9,77",
+      "review": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "update",
+    "caller": "automation",
+    "input": {
+      "resource": "9",
+      "id": 14,
+      "version": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+      "newTitle": "Computer receipt",
+      "newTags": "9,77",
+      "review": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "update",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "id": 14,
+      "version": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+      "newTitle": "Computer receipt",
+      "newTags": "9,77",
+      "review": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+      "endpoint": "injected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "update",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "id": 14,
+      "version": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+      "newTitle": "Computer receipt",
+      "newTags": "9,77",
+      "review": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+      "authorization": "injected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "update",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "id": 14,
+      "version": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+      "newTitle": "Computer receipt",
+      "newTags": "9,77",
+      "review": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+      "fileBytes": "injected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "update",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "id": 14,
+      "version": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+      "newTitle": "Computer receipt",
+      "newTags": "9,77",
+      "review": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+      "owner": "injected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "update",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "id": 14,
+      "version": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+      "newTitle": "Computer receipt",
+      "newTags": "9,77",
+      "review": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz",
+      "set_permissions": "injected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "update",
+    "caller": "view",
+    "input": {
+      "id": 14,
+      "version": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+      "newTitle": "Computer receipt",
+      "newTags": "9,77",
+      "review": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "update",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "version": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+      "newTitle": "Computer receipt",
+      "newTags": "9,77",
+      "review": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "update",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "id": 14,
+      "newTitle": "Computer receipt",
+      "newTags": "9,77",
+      "review": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "update",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "id": 14,
+      "version": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+      "newTags": "9,77",
+      "review": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "update",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "id": 14,
+      "version": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+      "newTitle": "Computer receipt",
+      "review": "zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "update",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "id": 14,
+      "version": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+      "newTitle": "Computer receipt",
+      "newTags": "9,77"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "list",
+    "caller": "agent",
+    "input": {
+      "limit": 50,
+      "offset": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "list",
+    "caller": "widget",
+    "input": {
+      "limit": 50,
+      "offset": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "list",
+    "caller": "automation",
+    "input": {
+      "limit": 50,
+      "offset": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "list",
+    "caller": "view",
+    "input": {
+      "limit": 50,
+      "offset": 0,
+      "endpoint": "injected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "list",
+    "caller": "view",
+    "input": {
+      "limit": 50,
+      "offset": 0,
+      "authorization": "injected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "list",
+    "caller": "view",
+    "input": {
+      "limit": 50,
+      "offset": 0,
+      "fileBytes": "injected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "list",
+    "caller": "view",
+    "input": {
+      "limit": 50,
+      "offset": 0,
+      "owner": "injected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "list",
+    "caller": "view",
+    "input": {
+      "limit": 50,
+      "offset": 0,
+      "set_permissions": "injected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "read",
+    "caller": "agent",
+    "input": {
+      "handle": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "read",
+    "caller": "widget",
+    "input": {
+      "handle": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "read",
+    "caller": "automation",
+    "input": {
+      "handle": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "read",
+    "caller": "view",
+    "input": {
+      "handle": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "endpoint": "injected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "read",
+    "caller": "view",
+    "input": {
+      "handle": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "authorization": "injected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "read",
+    "caller": "view",
+    "input": {
+      "handle": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "fileBytes": "injected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "read",
+    "caller": "view",
+    "input": {
+      "handle": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "owner": "injected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "read",
+    "caller": "view",
+    "input": {
+      "handle": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "set_permissions": "injected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "read",
+    "caller": "view",
+    "input": {},
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "upload",
+    "caller": "agent",
+    "input": {
+      "resource": "9",
+      "name": "invoice.pdf",
+      "handle": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "upload",
+    "caller": "widget",
+    "input": {
+      "resource": "9",
+      "name": "invoice.pdf",
+      "handle": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "upload",
+    "caller": "automation",
+    "input": {
+      "resource": "9",
+      "name": "invoice.pdf",
+      "handle": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "upload",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "name": "invoice.pdf",
+      "handle": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "endpoint": "injected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "upload",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "name": "invoice.pdf",
+      "handle": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "authorization": "injected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "upload",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "name": "invoice.pdf",
+      "handle": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "fileBytes": "injected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "upload",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "name": "invoice.pdf",
+      "handle": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "owner": "injected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "upload",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "name": "invoice.pdf",
+      "handle": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+      "set_permissions": "injected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "upload",
+    "caller": "view",
+    "input": {
+      "name": "invoice.pdf",
+      "handle": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "upload",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "name": "invoice.pdf",
+      "digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "upload",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "handle": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "upload",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "name": "invoice.pdf",
+      "handle": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "task",
+    "caller": "agent",
+    "input": {
+      "resource": "9",
+      "reference": "117aad7e-6356-441f-b3c3-89f921fd182b.SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "task",
+    "caller": "widget",
+    "input": {
+      "resource": "9",
+      "reference": "117aad7e-6356-441f-b3c3-89f921fd182b.SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "task",
+    "caller": "automation",
+    "input": {
+      "resource": "9",
+      "reference": "117aad7e-6356-441f-b3c3-89f921fd182b.SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "task",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "reference": "117aad7e-6356-441f-b3c3-89f921fd182b.SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "endpoint": "injected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "task",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "reference": "117aad7e-6356-441f-b3c3-89f921fd182b.SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "authorization": "injected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "task",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "reference": "117aad7e-6356-441f-b3c3-89f921fd182b.SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "fileBytes": "injected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "task",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "reference": "117aad7e-6356-441f-b3c3-89f921fd182b.SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "owner": "injected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "task",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "reference": "117aad7e-6356-441f-b3c3-89f921fd182b.SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS",
+      "set_permissions": "injected"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "task",
+    "caller": "view",
+    "input": {
+      "reference": "117aad7e-6356-441f-b3c3-89f921fd182b.SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "task",
+    "caller": "view",
+    "input": {
+      "resource": "9"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "upload",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "name": "invoice.pdf",
+      "handle": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "digest": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+    },
+    "expect": "deny",
+    "output": {
+      "taskID": "117aad7e-6356-441f-b3c3-89f921fd182b",
+      "status": "verified",
+      "reference": "117aad7e-6356-441f-b3c3-89f921fd182b.SSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSSS"
+    }
+  },
+  {
+    "connector": "paperless",
+    "operation": "count",
+    "caller": "widget",
+    "input": {},
+    "expect": "deny",
+    "output": {
+      "resource": "9",
+      "asOf": "2026-12-26T06:00:00Z",
+      "items": [
+        {
+          "id": 14,
+          "title": "Laptop invoice",
+          "created": "2024-02-29",
+          "modified": "2024-03-01T12:00:00Z",
+          "original": "https://papers.example.test/tenant/documents/14/details",
+          "editable": true,
+          "tags": "9,44",
+          "version": "vvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvvv",
+          "correspondent": 7
+        }
+      ]
+    }
+  },
+  {
+    "connector": "paperless",
+    "operation": "task",
+    "caller": "view",
+    "input": {
+      "resource": "9",
+      "reference": "117aad7e-6356-441f-b3c3-89f921fd182b"
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "search",
+    "caller": "view",
+    "input": {
+      "page": 0
+    },
+    "expect": "deny"
+  },
+  {
+    "connector": "paperless",
+    "operation": "search",
+    "caller": "view",
+    "input": {
+      "page": 1.5
+    },
+    "expect": "deny"
+  }
+]
