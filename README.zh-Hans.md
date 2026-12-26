@@ -4,7 +4,7 @@
 
 ## 概览 {#overview}
 
-在自托管 Paperless-ngx 中查找发票，核对原件或归档 PDF，并将指定文件归档。每个领域绑定一个连接和一个分类标签。当前为本地候选版。
+在自托管 Paperless-ngx 中查找发票，核对原件或归档 PDF，并将指定文件归档。每个领域绑定一个连接和一个分类标签。
 
 ## 功能 {#features}
 
@@ -37,7 +37,7 @@
 
 ## 开发 {#development}
 
-使用 Node.js 24 和[固定版本工具](https://github.com/Aides-Project/components/tree/fb38dca1f923a86fb6eb452a2a873de701b58a26)。将 AIDES_COMPONENT_CLI 指向 cli/index.mts 的绝对路径，按[英文说明](README.md#development)运行校验、测试和打包命令。用 test/fixtures/preview.json 检查两种语言下两个页面和小组件的正常、空白、失败及拒绝状态。在隔离调试工作区验证 ZIP 安装、撤权和移除。
+使用 Node.js 24.12 或更高版本。将 AIDES_COMPONENT_CLI 设为[固定版本工具](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020)中 cli/index.mts 的绝对路径，CLI 和 SDK 使用同一版本。按[英文开发步骤](README.md#development)运行校验、测试和打包命令。用 test/fixtures/preview.json 检查两种语言下两个页面和小组件的正常、空白、失败及拒绝状态。在隔离调试工作区验证 ZIP 安装、撤权和移除。
 
 ## 贡献 {#contributing}
 

@@ -4,7 +4,7 @@
 
 ## Overview
 
-Find an invoice, inspect its original or archived PDF and file a document on your own Paperless-ngx server. Each Area binding uses one connection and one category tag. This is a local integration candidate.
+Find an invoice, inspect its original or archived PDF and file a document on your own Paperless-ngx server. Each Area binding uses one connection and one category tag.
 
 ## Features
 
@@ -37,7 +37,7 @@ Chat receives only limited search fields after explicit local-model approval. No
 
 ## Development
 
-Use Node.js 24 and the [pinned CLI](https://github.com/Aides-Project/components/tree/fb38dca1f923a86fb6eb452a2a873de701b58a26). Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts. Use a disposable debug host with the corresponding reviewed adapter.
+Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the [pinned tools checkout](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020). Use the CLI and SDK from that same revision. Use a disposable debug host with the corresponding reviewed adapter.
 
 ~~~sh
 node "$AIDES_COMPONENT_CLI" inspect
@@ -45,6 +45,7 @@ node "$AIDES_COMPONENT_CLI" validate
 node "$AIDES_COMPONENT_CLI" locales
 node "$AIDES_COMPONENT_CLI" test component test/fixtures/contracts.json
 node --test test/*.test.mjs
+node "$AIDES_COMPONENT_CLI" publication check
 node "$AIDES_COMPONENT_CLI" publication check --version 1.0.0
 node "$AIDES_COMPONENT_CLI" package
 node "$AIDES_COMPONENT_CLI" verify dist/*.zip dist/*.sha256
