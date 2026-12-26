@@ -1,0 +1,295 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:view.import.name",
+  "accessibility": "@l10n:view.import.name",
+  "emptyState": "@l10n:empty",
+  "errorState": "@l10n:error",
+  "state": {
+    "offset": 0,
+    "reference": ""
+  },
+  "dataSources": [
+    {
+      "id": "count",
+      "operation": "count",
+      "name": "@l10n:op.count",
+      "input": {}
+    },
+    {
+      "id": "list",
+      "operation": "list",
+      "name": "@l10n:op.list",
+      "input": {
+        "offset": "$state.offset",
+        "limit": 50
+      }
+    }
+  ],
+  "actions": [
+    {
+      "id": "read",
+      "operation": "read",
+      "name": "@l10n:op.read",
+      "input": {
+        "handle": "$row.handle"
+      }
+    },
+    {
+      "id": "upload",
+      "operation": "upload",
+      "name": "@l10n:op.upload",
+      "input": {
+        "resource": "$data.count.resource",
+        "handle": "$result.handle",
+        "name": "$result.name",
+        "digest": "$result.digest"
+      }
+    },
+    {
+      "id": "task",
+      "operation": "task",
+      "name": "@l10n:op.task",
+      "input": {
+        "resource": "$data.count.resource",
+        "reference": "$result.reference"
+      }
+    },
+    {
+      "id": "resume",
+      "operation": "task",
+      "name": "@l10n:op.resume",
+      "input": {
+        "resource": "$data.count.resource",
+        "reference": "$state.reference"
+      }
+    }
+  ],
+  "layout": [
+    {
+      "type": "binding",
+      "title": "@l10n:binding"
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.resource"
+        },
+        {
+          "type": "text",
+          "source": "count",
+          "title": "@l10n:field.resource",
+          "fields": [
+            "resource"
+          ],
+          "columns": {
+            "resource": {
+              "label": "@l10n:field.resource"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "@l10n:help.file"
+    },
+    {
+      "type": "number",
+      "id": "offset",
+      "title": "@l10n:edit.offset",
+      "integer": true,
+      "required": true
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.more"
+        },
+        {
+          "type": "text",
+          "source": "list",
+          "title": "@l10n:field.more",
+          "fields": [
+            "more"
+          ],
+          "columns": {
+            "more": {
+              "label": "@l10n:field.more"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "list",
+      "source": "list",
+      "title": "@l10n:op.list",
+      "fields": [
+        "name",
+        "size",
+        "mediaType"
+      ],
+      "columns": {
+        "name": {
+          "label": "@l10n:field.name"
+        },
+        "size": {
+          "label": "@l10n:field.size"
+        },
+        "mediaType": {
+          "label": "@l10n:field.mediaType"
+        }
+      },
+      "children": [
+        {
+          "type": "button",
+          "title": "@l10n:op.read",
+          "action": "read"
+        },
+        {
+          "type": "result",
+          "action": "read",
+          "fields": [
+            "name",
+            "size",
+            "digest"
+          ],
+          "columns": {
+            "name": {
+              "label": "@l10n:field.name"
+            },
+            "size": {
+              "label": "@l10n:field.size"
+            },
+            "digest": {
+              "label": "@l10n:field.digest",
+              "format": "path"
+            }
+          }
+        },
+        {
+          "type": "button",
+          "title": "@l10n:op.upload",
+          "action": "upload"
+        },
+        {
+          "type": "result",
+          "action": "upload",
+          "fields": [
+            "status",
+            "taskID",
+            "reference"
+          ],
+          "columns": {
+            "status": {
+              "label": "@l10n:field.status"
+            },
+            "taskID": {
+              "label": "@l10n:field.taskID"
+            },
+            "reference": {
+              "label": "@l10n:field.reference",
+              "format": "path"
+            }
+          }
+        },
+        {
+          "type": "button",
+          "title": "@l10n:op.task",
+          "action": "task"
+        },
+        {
+          "type": "result",
+          "action": "task",
+          "fields": [
+            "status",
+            "taskID",
+            "reference",
+            "id",
+            "title",
+            "original"
+          ],
+          "columns": {
+            "status": {
+              "label": "@l10n:field.status"
+            },
+            "taskID": {
+              "label": "@l10n:field.taskID"
+            },
+            "reference": {
+              "label": "@l10n:field.reference",
+              "format": "path"
+            },
+            "id": {
+              "label": "@l10n:field.id"
+            },
+            "title": {
+              "label": "@l10n:field.title"
+            },
+            "original": {
+              "label": "@l10n:field.original",
+              "format": "path"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "text": "@l10n:help.task"
+    },
+    {
+      "type": "input",
+      "id": "reference",
+      "title": "@l10n:edit.reference"
+    },
+    {
+      "type": "button",
+      "title": "@l10n:op.resume",
+      "action": "resume"
+    },
+    {
+      "type": "result",
+      "action": "resume",
+      "fields": [
+        "status",
+        "taskID",
+        "reference",
+        "id",
+        "title",
+        "original"
+      ],
+      "columns": {
+        "status": {
+          "label": "@l10n:field.status"
+        },
+        "taskID": {
+          "label": "@l10n:field.taskID"
+        },
+        "reference": {
+          "label": "@l10n:field.reference",
+          "format": "path"
+        },
+        "id": {
+          "label": "@l10n:field.id"
+        },
+        "title": {
+          "label": "@l10n:field.title"
+        },
+        "original": {
+          "label": "@l10n:field.original",
+          "format": "path"
+        }
+      }
+    },
+    {
+      "type": "navigation",
+      "target": "archive",
+      "title": "@l10n:view.archive.name"
+    }
+  ]
+}
