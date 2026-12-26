@@ -1,82 +1,62 @@
-# Writing
+# Paperless for Aides
+
+[简体中文](README.zh-Hans.md)
 
 ## Overview
 
-Writing is a sample Aides component for people who want clearer prose.
-Its **Edit prose** Skill works on a paragraph you supply in Chat. Review the
-result before using it. The Skill cannot edit a file in place.
+Find an invoice, inspect its original or archived PDF and file a document on your own Paperless-ngx server. Each Area binding uses one connection and one category tag.
 
 ## Features
 
-- Rephrase a paragraph while preserving the language, meaning and tone.
-- Keep quotes, names and numbers intact.
-- Describe the main edits, or follow your requested output format.
-- Ask for the paragraph if you left it out.
+- **Archive** combines full text, title, inclusive document dates, correspondent name and another tag ID. Each page holds up to six matches. Reset the page to 1 after changing a filter. Copy a record link to open it in an authenticated browser.
+- Select a record and **File versions**. Enter a listed version ID or leave it blank for the latest. Use page 1 for JPEG and PNG. Turn off **Original file** to inspect an available archived PDF. Preview is temporary.
+- Review old and new titles or tag sets before **Save for all versions**. Leave an input empty to keep the value. For tags, enter every desired numeric ID separated by commas. Keep the binding tag. A change to either field requires another review.
+- **File a document** checks an approved host file, submits it under the binding tag and returns a task reference. **Category count** shows a count and the check time, with a link back to Archive.
 
 ## Getting started
 
-1. Use a disposable Aides debug workspace with the Writing example installed.
-2. Add Writing to an Area and enable **Edit prose**.
-3. Select the Skill in a Chat in that Area, paste a paragraph and ask for an edit.
+1. In [Paperless-ngx](https://docs.paperless-ngx.com/api/) create a least-privilege user and generate a token in My Profile. In Aides Settings → Accounts, connect the exact HTTPS server root, including any port and tenant path, without an API suffix. Enter the token only in the secure account form. The workspace host must trust the certificate. Explicitly authorize private network access if needed.
+2. Add Paperless to an Area. Select the connection and enter one positive numeric category ID from the tag editor or `/api/tags/`. Enable document reading. Open Archive and check that the account, tag and visible documents match.
+3. Grant preview, editing or upload separately. For upload, also allow listing and reading one source file or folder on the workspace host. Add the count widget to your dashboard if useful.
 
 ## Examples
 
-Try “Tighten this sentence. In the month of May we sent 23 surveys.”
+Ask “Where is the invoice for my computer?” with an approved local model and Paperless selected for this turn. Use the date and ID to distinguish similar titles. Open the record and inspect the original. The amount and warranty remain unverified until supported by evidence.
 
-One possible result is “In May we sent 23 surveys.” Check that the edit keeps
-the month and count. Ask for just the revised sentence to omit the explanation.
+To file a receipt, check the name, size and SHA-256 in **File a document** and approve the selected destination. **Processing** means the server accepted the task. Select **Check filing status** until the document is verified. To resume after reconnecting, paste the private task reference into this same view. A duplicate, failed or missing task requires inspection in Paperless. After a host restart or permission change the reference may expire. Use the task ID on the server. Never retry an uncertain upload blindly.
 
 ## Requirements
 
-Use Aides 0.5.0 or later with a configured Chat model. This template is a
-development example. It has no official catalog listing or separate account.
+Use Aides 0.8.3 or later with ecosystem services v2, host v1 file and service support, and a reachable Paperless-ngx instance supporting API 9. Requests pin API 9 on servers advertising 9 or 10. Explicit versions need a server exposing file versions. Each import or preview is limited to one PDF, JPEG or PNG of at most 16 MiB. When a filename cannot be used in multipart headers, the host uses a short digest-based name. Server storage, network charges, quotas and workflow rules may apply. There is no component fee.
 
 ## Permissions
 
-The Skill needs no file, script or network grants. The selected Chat model
-receives the text you send. Use synthetic text when testing.
+All network actions require **documents.read** and live server access to the selected tag and documents. Aides adds **documents.preview**, **documents.edit** or **documents.upload** as needed. The corresponding server user needs file access, change permission or add and task visibility respectively. The server's own automation may reclassify an upload. Verify its actual destination. Metadata changes apply to every file version. Aides rechecks before and after each patch. Paperless offers no guaranteed atomic edit lock. After conflicts, retain your draft, reload and compare again. On rate limits or disconnection, wait and check the server before proceeding.
+
+Chat receives only limited search fields after explicit local-model approval. No cloud model, local index, background library copy, sharing, deletion or file replacement is provided. To disconnect, remove the Area binding and file permissions, disconnect the account and revoke or rotate the API token in Paperless. Existing documents remain. No data migration is needed for this first version. Recheck grants after upgrades or instance changes.
 
 ## Development
 
-Create a repository with **Use this template**. Clone it and follow the
-[creator checklist](CONTRIBUTING.md#creator-checklist) before submitting it
-for review. Choose one stable ID. An official project with ID
-`minute-notes` uses `comp-minute-notes` as the repository name. Set
-**About → Description** to one English sentence describing the action and its
-object. Read it back from GitHub and keep any accurate human-written description.
-
-Use Node.js 24.12 or later. Check out the exact revision shared by Checks, Release and
-Component release showcase. Run these commands from the repository root.
+Use Node.js 24.12 or later. Set AIDES_COMPONENT_CLI to the absolute path of cli/index.mts in the [pinned tools checkout](https://github.com/Aides-Project/components/tree/62a415fbe88026cf3556d43ffaf778fe7aac7020). Use the CLI and SDK from that same revision. Use a disposable debug host with the corresponding reviewed adapter.
 
 ~~~sh
-git clone https://github.com/Aides-Project/components.git .aides-tools
-git -C .aides-tools checkout --detach "$(awk -F@ '/uses: Aides-Project/{print $2}' .github/workflows/check.yml)"
-export AIDES_COMPONENT_CLI="$PWD/.aides-tools/cli/index.mts"
 node "$AIDES_COMPONENT_CLI" inspect
-node "$AIDES_COMPONENT_CLI" locales
 node "$AIDES_COMPONENT_CLI" validate
-node "$AIDES_COMPONENT_CLI" test
-node --test 'test/**/*.test.{js,mjs,cjs,ts,mts,cts}'
+node "$AIDES_COMPONENT_CLI" locales
+node "$AIDES_COMPONENT_CLI" test component test/fixtures/contracts.json
+node --test test/*.test.mjs
+node "$AIDES_COMPONENT_CLI" publication check
+node "$AIDES_COMPONENT_CLI" publication check --version 1.0.0
 node "$AIDES_COMPONENT_CLI" package
 node "$AIDES_COMPONENT_CLI" verify dist/*.zip dist/*.sha256
 ~~~
 
-The starter produces `dist/writing-1.0.0.zip`. Verify the
-[synthetic example](test/fixtures/edit.json) and test installation in an
-isolated workspace. Only files under `component/` enter the ZIP.
-See the [public specification](https://github.com/Aides-Project/components/tree/fb38dca1f923a86fb6eb452a2a873de701b58a26/specifications/v1)
-and the [optional examples](DEVELOPMENT.md) for Views, Widgets, host
-operations, OAuth and Apple services. The [reading list example](DEVELOPMENT.md#try-native-chat-cards)
-uses a separate package to demonstrate a read-only count and a change that
-requires review. It needs chat-aware tools and a compatible debug host.
+Use test/fixtures/preview.json for both Views and the Widget. Check normal, empty, denied and error states in English and Simplified Chinese. Install the verified archive in an isolated workspace and test revocation and removal.
 
 ## Contributing
 
-Follow the [contribution and release guide](CONTRIBUTING.md) and
-[development checklist](AGENTS.md). Keep this README and the
-[changelog](CHANGELOG.md) in the repository root. New copies start with
-an empty Unreleased section. Never publish the Writing example.
+Follow the [contribution guide](CONTRIBUTING.md). Include synthetic success and refusal cases. Never commit tokens or personal records.
 
 ## License
 
-[MIT](LICENSE). Retain the copyright and permission notice in copies.
+[MIT](LICENSE). This independent integration uses Aides host file contracts. Paperless-ngx is a separate project.

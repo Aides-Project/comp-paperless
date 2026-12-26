@@ -1,0 +1,61 @@
+{
+  "presentationVersion": 4,
+  "title": "@l10n:widget.counts.name",
+  "accessibility": "@l10n:widget.counts.name",
+  "emptyState": "@l10n:empty",
+  "errorState": "@l10n:error",
+  "state": {},
+  "dataSources": [
+    {
+      "id": "count",
+      "operation": "count",
+      "name": "@l10n:op.count",
+      "input": {}
+    }
+  ],
+  "actions": [],
+  "layout": [
+    {
+      "type": "list",
+      "source": "count",
+      "title": "@l10n:op.count",
+      "fields": [
+        "tag",
+        "count"
+      ],
+      "columns": {
+        "tag": {
+          "label": "@l10n:field.tag"
+        },
+        "count": {
+          "label": "@l10n:field.count"
+        }
+      }
+    },
+    {
+      "type": "row",
+      "children": [
+        {
+          "type": "text",
+          "text": "@l10n:field.asOf"
+        },
+        {
+          "type": "text",
+          "source": "count",
+          "title": "@l10n:field.asOf",
+          "fields": [
+            "asOf"
+          ],
+          "columns": {
+            "asOf": {
+              "label": "@l10n:field.asOf",
+              "format": "dateTime",
+              "timeZone": "local"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "target": "archive"
+}
