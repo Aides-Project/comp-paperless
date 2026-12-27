@@ -2,7 +2,7 @@ import {test} from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import manifest from '../component/component.json' with {type:'json'}
-import connector from '../component/connector/paperless.json' with {type:'json'}
+import connector from '../component/connectors/paperless.json' with {type:'json'}
 import archive from '../component/views/archive.json' with {type:'json'}
 import filing from '../component/views/import.json' with {type:'json'}
 import widget from '../component/widgets/counts.json' with {type:'json'}
@@ -17,7 +17,7 @@ const accepted = (name) => cases.find(v => v.operation === name && v.expect === 
 
 test('One self-hosted service. Every operation is closed, scoped and exercised', () => {
   assert.equal(manifest.id, 'paperless')
-  assert.equal(manifest.minAidesVersion, '0.8.3')
+  assert.equal(manifest.minAidesVersion, '0.8.6')
   assert.deepEqual(connector.connections, [{id:'paperless',origin:'https://paperless.invalid'}])
   assert.deepEqual(connector.resources, [{id:'tag',type:'directory'}])
   assert.equal(connector.operations.length, 10)

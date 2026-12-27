@@ -3,7 +3,7 @@
   "id": "paperless",
   "name": "Paperless",
   "version": "1.0.0",
-  "minAidesVersion": "0.8.3",
+  "minAidesVersion": "0.8.6",
   "description": "Find a Paperless-ngx record, check a file version and file an approved document.",
   "license": "MIT",
   "keywords": [
@@ -21,7 +21,7 @@
     {
       "id": "paperless",
       "name": "Paperless-ngx",
-      "entry": "connector/paperless.json"
+      "entry": "connectors/paperless.json"
     }
   ],
   "skills": [

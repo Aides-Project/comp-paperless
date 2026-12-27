@@ -27,7 +27,7 @@ To file a receipt, check the name, size and SHA-256 in **File a document** and a
 
 ## Requirements
 
-Use Aides 0.8.3 or later with ecosystem services v2, host v1 file and service support, and a reachable Paperless-ngx instance supporting API 9. Requests pin API 9 on servers advertising 9 or 10. Explicit versions need a server exposing file versions. Each import or preview is limited to one PDF, JPEG or PNG of at most 16 MiB. When a filename cannot be used in multipart headers, the host uses a short digest-based name. Server storage, network charges, quotas and workflow rules may apply. There is no component fee.
+Use Aides 0.8.6 or later with ecosystem services v2, host v1 file and service support, and a reachable Paperless-ngx instance supporting API 9. Requests pin API 9 on servers advertising 9 or 10. Explicit versions need a server exposing file versions. Each import or preview is limited to one PDF, JPEG or PNG of at most 16 MiB. When a filename cannot be used in multipart headers, the host uses a short digest-based name. Server storage, network charges, quotas and workflow rules may apply. There is no component fee.
 
 ## Permissions
 
