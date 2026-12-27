@@ -47,6 +47,20 @@ test('Aggregate widget exposes no titles and opens the archive', () => {
   assert.notEqual(fixture.search.items[0].id, fixture.search.items[1].id)
 })
 
+test('Category count previews show a single category and a check time without querying Paperless', () => {
+  assert.equal(widget.size, 'medium')
+  const {version, variants, sample} = widget.widgetPresentation
+  assert.equal(version, 1)
+  assert.deepEqual(variants, {small:{maxRows:1}, medium:{maxRows:3}, large:{maxRows:6}})
+  for (const [locale, category, documents] of [[en,'Category 9','24 documents'],[zh,'分类 9','24 份档案']]) {
+    const resolve = key => locale[key.slice('@l10n:'.length)]
+    const rows = sample.rows.map(({title,value}) => [resolve(title),resolve(value)])
+    assert.deepEqual(rows, [[category,documents], [locale['field.asOf'],'09:45']])
+  }
+  assert.deepEqual(widget.dataSources.map(v => v.input), [{}])
+  assert.equal(op('count').output.properties.items.maxItems, 1)
+})
+
 test('Draft edits and previews remain bound to the selected version', () => {
   const draft = action(archive, 'compare')
   assert.deepEqual(action(archive,'update'), {...draft,review:'$result.review'})

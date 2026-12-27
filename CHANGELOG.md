@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Preview Category count offline in three sizes. The sample shows the document count for one category and adds the check time at larger sizes.
+
+### Upgrade
+
+- This revision requires Aides 0.8.6 or later. Existing category bindings and permissions stay the same.
+
 ## 1.0.0
 
 ### Added

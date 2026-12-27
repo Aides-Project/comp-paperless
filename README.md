@@ -11,7 +11,8 @@ Find an invoice, inspect its original or archived PDF and file a document on you
 - **Archive** combines full text, title, inclusive document dates, correspondent name and another tag ID. Each page holds up to six matches. Reset the page to 1 after changing a filter. Copy a record link to open it in an authenticated browser.
 - Select a record and **File versions**. Enter a listed version ID or leave it blank for the latest. Use page 1 for JPEG and PNG. Turn off **Original file** to inspect an available archived PDF. Preview is temporary.
 - Review old and new titles or tag sets before **Save for all versions**. Leave an input empty to keep the value. For tags, enter every desired numeric ID separated by commas. Keep the binding tag. A change to either field requires another review.
-- **File a document** checks an approved host file, submits it under the binding tag and returns a task reference. **Category count** shows a count and the check time, with a link back to Archive.
+- **File a document** checks an approved host file, submits it under the binding tag and returns a task reference.
+- In **Edit widgets**, preview **Category count** in three sizes using sample data without contacting your server. The small preview shows one category ID and document count. Medium and large also show the check time. Open the dashboard widget to return to Archive.
 
 ## Getting started
 

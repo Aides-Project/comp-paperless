@@ -57,5 +57,32 @@
       ]
     }
   ],
-  "target": "archive"
+  "target": "archive",
+  "size": "medium",
+  "widgetPresentation": {
+    "version": 1,
+    "variants": {
+      "small": {
+        "maxRows": 1
+      },
+      "medium": {
+        "maxRows": 3
+      },
+      "large": {
+        "maxRows": 6
+      }
+    },
+    "sample": {
+      "rows": [
+        {
+          "title": "@l10n:widget.counts.sample.category",
+          "value": "@l10n:widget.counts.sample.documents"
+        },
+        {
+          "title": "@l10n:field.asOf",
+          "value": "@l10n:widget.counts.sample.time"
+        }
+      ]
+    }
+  }
 }
